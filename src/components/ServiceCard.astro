@@ -1,0 +1,7 @@
+---
+const { image, title, benefits } = Astro.props;
+---
+<div class="service-card">
+  <div class="card-image"><img src={`/images/${image}`} alt={title} /><h2>{title}</h2></div>
+  <ul>{benefits.map((benefit) => <li><span class="check">✓</span><span>{benefit}</span></li>)}</ul>
+</div>

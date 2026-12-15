@@ -1,0 +1,122 @@
+---
+const { title = 'GLOBALGE ltd – logistics innovation', page = 'home' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Abel:400&display=swap" />
+    <title>{title}</title>
+  </head>
+  <body data-page={page}>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="GLOBALGE home"><img src="/images/logo-globalge.png" alt="GLOBALGE logistics innovations" /></a>
+        <nav class="site-menu" aria-label="Main navigation">
+          <a class:list={page === 'home' ? ['is-current'] : []} href="/#home">Home</a><a href="/#services">services</a><a href="/#contacts">contacts</a><a class:list={page === 'customer' ? ['is-current'] : []} href="/customer/">customer area</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="home" class="site-main"><slot /></main>
+    <footer class="site-footer"><div>© Copyright CLOBALGE 2018</div></footer>
+    <script>
+      const menuButton = document.querySelector('.menu-toggle');
+      const menu = document.querySelector('.site-menu');
+      const navLinks = [...document.querySelectorAll('.site-menu a')];
+      const setCurrentNav = (section) => {
+        navLinks.forEach((link) => {
+          const url = new URL(link.href);
+          link.classList.toggle('is-current', url.pathname === location.pathname && url.hash === `#${section}`);
+        });
+      };
+      const updateCurrentNav = () => {
+        if (document.body.dataset.page !== 'home') return;
+        const services = document.querySelector('#services');
+        const contacts = document.querySelector('#contacts');
+        const marker = 170;
+        const section = contacts && contacts.getBoundingClientRect().top <= marker
+          ? 'contacts'
+          : services && services.getBoundingClientRect().top <= marker ? 'services' : 'home';
+        setCurrentNav(section);
+      };
+      window.addEventListener('scroll', updateCurrentNav, { passive: true });
+      window.addEventListener('hashchange', updateCurrentNav);
+      updateCurrentNav();
+      menuButton?.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') !== 'true';
+        menuButton.setAttribute('aria-expanded', String(open)); menu?.classList.toggle('is-open', open);
+      });
+      document.querySelectorAll('.site-menu a').forEach((link) => link.addEventListener('click', () => {
+        menuButton?.setAttribute('aria-expanded', 'false'); menu?.classList.remove('is-open');
+      }));
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { font-family: Abel, "Arial Narrow", "Roboto Condensed", Arial, sans-serif; color: #333; font-synthesis: none; --blue:#075080; --red:#e20613; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:82px; }
+  body { margin:0; background:#fff; font-size:16px; line-height:1.75; }
+  body[data-page="customer"] { min-height:100vh; display:flex; flex-direction:column; }
+  @keyframes softFade { from { opacity:0; } to { opacity:1; } }
+  @keyframes softRise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes slideReveal { from { opacity:.45; transform:scale(1.015); } to { opacity:1; transform:scale(1); } }
+  a { color:inherit; text-decoration:none; }
+  button,input,textarea { font:inherit; }
+  .site-header { position:fixed; z-index:20; top:0; left:50%; transform:translateX(-50%); width:min(1140px,100%); height:100px; background:#fff; animation:softFade .45s ease both; }
+  .header-inner { width:100%; height:100%; display:flex; align-items:center; }
+  .brand { flex:0 0 170px; display:flex; align-items:center; width:170px; }
+  .brand img { display:block; width:100%; height:auto; transition:transform .25s ease; }
+  .brand:hover img { transform:scale(1.025); }
+  .header-actions { display:flex; flex:0 0 auto; align-items:center; justify-content:center; margin-left:0; }
+  .icon-button { border:0; background:transparent; color:#303030; padding:4px; cursor:pointer; display:grid; place-items:center; transition:color .2s ease, transform .2s ease; }
+  .icon-button:hover { color:var(--red); transform:translateY(-1px); }
+  .icon-button:active { transform:scale(.94); }
+  .menu-toggle { display:none; width:24px; gap:4px; }
+  .menu-toggle span { display:block; width:20px; height:3px; background:#353535; }
+  .site-menu { height:100%; display:flex; align-items:stretch; margin-left:auto; }
+  .site-menu a { display:flex; align-items:center; justify-content:center; padding:0 24px; color:#333; font-size:16px; white-space:nowrap; transition:color .22s ease, background-color .22s ease; }
+  .site-menu a.is-current { background:rgba(226,6,19,.92); color:#f5f5f5; }
+  .site-menu a:hover:not(.is-current) { color:var(--red); }
+  .site-main { width:min(1140px,100%); margin:0 auto; }
+  body[data-page="customer"] .site-main { flex:1 0 auto; }
+  .site-footer { width:min(1140px,100%); height:136px; margin:0 auto; background:#222; color:#999; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+  .site-footer { animation:softFade .55s .12s ease both; }
+  .submit-button { transition:color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+  .submit-button:hover { transform:translateY(-1px); }
+  .submit-button:active { transform:scale(.97); }
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  .section-heading,.service-layout,.ocean-layout,.contact-grid,.map-section,.customer-page { animation:softRise .62s cubic-bezier(.2,.7,.25,1) both; }
+  .section-heading { animation-delay:.06s; }
+  .service-layout { animation-delay:.12s; }
+  .ocean-layout { animation-delay:.2s; }
+  .contact-grid,.customer-page { animation-delay:.14s; }
+  .map-section { animation-delay:.18s; }
+  @media (max-width:1024px) {
+    .site-header { height:80px; }
+    .header-inner { padding:0 16px; justify-content:space-between; }
+    .brand { flex-basis:195px; width:195px; }
+    .header-actions { flex-basis:auto; gap:22px; margin-left:auto; }
+    .menu-toggle { display:grid; }
+    .site-menu { position:absolute; right:16px; top:70px; width:240px; height:auto; padding:12px 0; background:#fff; box-shadow:0 10px 28px #0002; display:none; margin:0; }
+    .site-menu.is-open { display:block; animation:softRise .2s ease both; }
+    .site-menu a { display:block; padding:9px 22px; }
+    .site-menu a.is-current { background:#fff; color:var(--red); }
+  }
+  @media (max-width:600px) { .header-inner{padding:0 14px}.brand{flex-basis:178px;width:178px}.header-actions{gap:16px} }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+

@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+---
+<SiteLayout title="Customer area – GLOBALGE ltd" page="customer">
+  <section class="customer-page">
+    <div class="customer-login">
+      <SectionTitle title="Customer service" />
+      <form class="customer-form" id="login-form" novalidate>
+        <label class="field"><span>Username</span><input name="username" autocomplete="username" aria-label="Username" /><span class="field-error">Fill out this field</span></label>
+        <label class="field password-field"><span>Password</span><input type="password" name="password" autocomplete="current-password" aria-label="Password" /><span class="field-error">Fill out this field</span></label>
+        <button class="submit-button" type="submit">Login</button><p class="form-response" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="customer-divider"><span>★</span></div>
+    <div class="customer-tracking">
+      <SectionTitle title="Tracking service" />
+      <form class="customer-form" id="tracking-form" novalidate>
+        <label class="field"><span>Please enter the AWB/BL number</span><input name="trackcode" aria-label="Please enter the AWB/BL number" /><span class="field-error">Fill out this field</span></label>
+        <button class="submit-button" type="submit">Send</button><p class="form-response" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</SiteLayout>
+
+<style is:global>
+  .customer-page { width:100%; max-width:1140px; margin:0 auto; padding:125px 0 40px; }
+  .customer-page .section-heading { width:max-content; max-width:100%; margin:0 0 34px; display:flex; align-items:center; justify-content:flex-start; gap:0; }
+  .customer-page .section-heading:before,.customer-page .section-heading:after { display:none; }
+  .customer-page .section-heading h1 { font-size:40px; font-weight:400; line-height:1.25; color:#1a1a1a; text-align:left; margin:0; white-space:nowrap; border-bottom:4px solid #e20613; padding:0 0 6px; }
+  .customer-page .title-chevron { display:none; }
+  .customer-login,.customer-tracking { width:100%; display:grid; grid-template-columns:48% 48%; gap:4%; align-items:start; }
+  .customer-form { width:100%; margin:0; }
+  .customer-form .field { display:block; margin-bottom:22px; }
+  .customer-form .field>span:first-child { display:block; margin-bottom:7px; }
+  .customer-form input { width:100%; height:45px; border:0; border-radius:4px; background:#f5f5f5; padding:10px 13px; }
+  .customer-page .field-error { display:none; color:#e20613; font-size:14px; line-height:1.3; margin-top:4px; }
+  .customer-page .field.is-invalid .field-error { display:block; }
+  .customer-page .field.is-invalid input { box-shadow:inset 0 0 0 1px #e20613; }
+  .customer-page .form-response { color:#e20613; min-height:1.4em; margin:9px 0 0; }
+  .customer-divider { display:flex; align-items:center; color:#075080; margin:48px 0 42px; }
+  .customer-divider:before,.customer-divider:after { content:""; flex:1; border-top:2px dotted #075080; }
+  .customer-divider span { padding:0 12px; font-size:20px; }
+  .customer-page .submit-button { min-width:93px; }
+  .customer-page .submit-button { height:46px; padding:10px 20px; border:0; border-radius:5px; background:#e20613; color:#fff; font-weight:700; cursor:pointer; }
+  .customer-page .submit-button:hover { background:#ba0610; }
+  @media(min-width:701px) and (max-width:1140px) { .customer-page {width:calc(100% - 80px)} }
+  @media(max-width:700px) { .customer-page {width:calc(100% - 40px);padding:120px 0 40px}.customer-page .section-heading h1{font-size:38px}.customer-divider{margin:38px 0 35px} }
+  @media(max-width:480px) { .customer-page {padding:105px 0 35px}.customer-login,.customer-tracking{grid-template-columns:1fr;gap:4px}.customer-page .section-heading h1{font-size:31px}.customer-divider{margin:30px 0} }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.customer-form').forEach((form) => form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = [...form.querySelectorAll<HTMLInputElement>('.field input')];
+    let valid = true;
+    fields.forEach((field) => {
+      const ok = field.value.trim().length > 0;
+      field.closest('.field')?.classList.toggle('is-invalid', !ok);
+      if (!ok) valid = false;
+    });
+    const message = form.querySelector<HTMLElement>('.form-response');
+    if (message) message.textContent = valid ? (form.id === 'login-form' ? 'Incorrect username or password.' : 'No shipment found for this number.') : '';
+  }));
+  document.querySelectorAll('.customer-form input').forEach((field) => field.addEventListener('input', () => field.closest('.field')?.classList.remove('is-invalid')));
+</script>
